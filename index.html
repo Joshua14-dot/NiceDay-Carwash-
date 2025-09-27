@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarWash - Home Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='navagation.css') }}"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+</head>
+<body>
+    <div class="main-content">
+        <header>
+            <h2 class="logo">Nice Day Carwash</h2>
+            <nav>
+                <ul class="nav_links">
+                    <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                    <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                </ul>
+            </nav>
+            {% if session.get('account_logged_in') %}
+                <div class="user-info">
+                    <div class="dropdown">
+                        <button class="dropdown-btn">Welcome {{ session['account_logged_in']['account_username'] }} ▼</button>
+                        <div class="dropdown-content">
+                            <a href="{{ url_for('client_services.my_bookings_page') }}">View My Bookings</a>
+                            <a href="{{ url_for('main_pages.services_page') }}">Book New Service</a>
+                            <a href="{{ url_for('authentication.logout') }}">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <a href="{{ url_for('authentication.login_page') }}" class="cta"><button>Login</button></a>
+            {% endif %}
+        </header>
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Premium Car Wash Experience</h1>
+            <p>Transform your vehicle with our professional, eco-friendly car wash services. Where luxury meets convenience in Iloilo City.</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('main_pages.services_page') }}" class="cta">
+                    <button>
+                        <i class="fas fa-calendar-check"></i>
+                        Book Now
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    <div class="brand-logo">
+                        <div class="brand-text">
+                            <h2>AutoWash</h2>
+                            <p>Nice Day Carwash</p>
+                        </div>
+                    </div>
+                    <p class="brand-description">Premium car wash services in Iloilo City. Professional, eco-friendly and convenient solutions for your vehicle care needs.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                        <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                        <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Lopez Jaena St Jaro</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>09274576796</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span>nicedaycarwashiloilo@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AutoWash - Nice Day Carwash. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

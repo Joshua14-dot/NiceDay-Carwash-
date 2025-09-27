@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services - Nice Day CarWash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='services.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='navagation.css') }}"/>
+</head>
+<body>
+    <div class="main-content">
+        <header>
+            <h2 class="logo">Nice Day CarWash</h2>
+            <nav>
+                <ul class="nav_links">
+                    <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                    <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                </ul>
+            </nav>
+            {% if session.get('account_logged_in') %}
+                <div class="user-info">
+                    <div class="dropdown">
+                        <button class="dropdown-btn">Welcome {{ session['account_logged_in']['account_username'] }} ▼</button>
+                        <div class="dropdown-content">
+                            <a href="{{ url_for('client_services.my_bookings_page') }}">View My Bookings</a>
+                            <a href="{{ url_for('main_pages.services_page') }}">Book New Service</a>
+                            <a href="{{ url_for('authentication.logout') }}">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <a href="{{ url_for('authentication.login_page') }}" class="cta"><button>Login</button></a>
+            {% endif %}
+        </header>
+
+        <section class="services-hero">
+            <div class="hero-content">
+                <h1>Our Premium Services</h1>
+                <p>Professional car care solutions tailored to your vehicle's needs</p>
+            </div>
+        </section>
+
+        <section class="services-content">
+            <div class="container">
+                <div class="services-intro">
+                    <h2>Choose Your Perfect Car Care Package</h2>
+                    <p>From basic washes to premium detailing, we offer comprehensive services to keep your vehicle looking its best.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🚿</div>
+                        <h3>Basic Wash</h3>
+                        <div class="price">₱150</div>
+                        <ul class="service-features">
+                            <li>Exterior wash and rinse</li>
+                            <li>Tire cleaning</li>
+                            <li>Basic interior vacuum</li>
+                            <li>Window cleaning</li>
+                        </ul>
+                        <button class="service-btn" onclick="openBookingModal('Basic Wash', 150, 1)">Book Now</button>
+                    </div>
+
+                    <div class="service-card featured">
+                        <div class="service-badge">Most Popular</div>
+                        <div class="service-icon">✨</div>
+                        <h3>Premium Wash</h3>
+                        <div class="price">₱300</div>
+                        <ul class="service-features">
+                            <li>Complete exterior wash & wax</li>
+                            <li>Interior deep cleaning</li>
+                            <li>Dashboard polishing</li>
+                            <li>Tire shine treatment</li>
+                            <li>Air freshener</li>
+                        </ul>
+                        <button class="service-btn" onclick="openBookingModal('Premium Wash', 300, 2)">Book Now</button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">💎</div>
+                        <h3>Deluxe Detail</h3>
+                        <div class="price">₱500</div>
+                        <ul class="service-features">
+                            <li>Premium wash & ceramic coating</li>
+                            <li>Complete interior detailing</li>
+                            <li>Leather conditioning</li>
+                            <li>Engine bay cleaning</li>
+                            <li>Paint protection</li>
+                            <li>6-month warranty</li>
+                        </ul>
+                        <button class="service-btn" onclick="openBookingModal('Deluxe Detail', 500, 3)">Book Now</button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🔧</div>
+                        <h3>Express Service</h3>
+                        <div class="price">₱100</div>
+                        <ul class="service-features">
+                            <li>Quick exterior rinse</li>
+                            <li>Basic vacuum</li>
+                            <li>15-minute service</li>
+                            <li>Perfect for busy schedules</li>
+                        </ul>
+                        <button class="service-btn" onclick="openBookingModal('Express Service', 100, 4)">Book Now</button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🚗</div>
+                        <h3>SUV/Truck Special</h3>
+                        <div class="price">₱400</div>
+                        <ul class="service-features">
+                            <li>Large vehicle specialist</li>
+                            <li>Undercarriage cleaning</li>
+                            <li>Heavy-duty interior clean</li>
+                            <li>Mud and dirt removal</li>
+                            <li>Protective coating</li>
+                        </ul>
+                        <button class="service-btn" onclick="openBookingModal('SUV/Truck Special', 400, 5)">Book Now</button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🌿</div>
+                        <h3>Eco-Friendly Wash</h3>
+                        <div class="price">₱250</div>
+                        <ul class="service-features">
+                            <li>100% biodegradable products</li>
+                            <li>Water-saving technology</li>
+                            <li>Eco-friendly interior clean</li>
+                            <li>Natural air fresheners</li>
+                            <li>Environmental certificate</li>
+                        </ul>
+                        <button class="service-btn" onclick="openBookingModal('Eco-Friendly Wash', 250, 6)">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="additional-services">
+                    <h2>Additional Services</h2>
+                    <div class="addon-grid">
+                        <div class="addon-item">
+                            <span class="addon-icon">🧽</span>
+                            <div class="addon-info">
+                                <h4>Headlight Restoration</h4>
+                                <p>₱200 - Restore clarity to foggy headlights</p>
+                            </div>
+                        </div>
+                        <div class="addon-item">
+                            <span class="addon-icon">🛡️</span>
+                            <div class="addon-info">
+                                <h4>Paint Protection Film</h4>
+                                <p>₱1,500 - Ultimate paint protection</p>
+                            </div>
+                        </div>
+                        <div class="addon-item">
+                            <span class="addon-icon">❄️</span>
+                            <div class="addon-info">
+                                <h4>AC Cleaning</h4>
+                                <p>₱300 - Fresh and clean air system</p>
+                            </div>
+                        </div>
+                        <div class="addon-item">
+                            <span class="addon-icon">🔍</span>
+                            <div class="addon-info">
+                                <h4>Scratch Removal</h4>
+                                <p>₱400 - Professional scratch repair</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-guarantee">
+                    <h2>Our Service Guarantee</h2>
+                    <div class="guarantee-grid">
+                        <div class="guarantee-item">
+                            <div class="guarantee-icon">⚡</div>
+                            <h3>Fast Service</h3>
+                            <p>Most services completed within 30-60 minutes</p>
+                        </div>
+                        <div class="guarantee-item">
+                            <div class="guarantee-icon">💯</div>
+                            <h3>Quality Assured</h3>
+                            <p>100% satisfaction guarantee or your money back</p>
+                        </div>
+                        <div class="guarantee-item">
+                            <div class="guarantee-icon">🌟</div>
+                            <h3>Professional Staff</h3>
+                            <p>Trained and certified car care specialists</p>
+                        </div>
+                        <div class="guarantee-item">
+                            <div class="guarantee-icon">🌱</div>
+                            <h3>Eco-Friendly</h3>
+                            <p>Environmentally responsible products and methods</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    <div class="brand-logo">
+                        <div class="brand-text">
+                            <h2>AutoWash</h2>
+                            <p>Nice Day Carwash</p>
+                        </div>
+                    </div>
+                    <p class="brand-description">Premium car wash services in Iloilo City. Professional, eco-friendly and convenient solutions for your vehicle care needs.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                        <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                        <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Lopez Jaena St Jaro</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>09274576796</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span>nicedaycarwashiloilo@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AutoWash - Nice Day Carwash. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Service</h2>
+            <form action="{{ url_for('client_services.book_service') }}" method="POST" id="bookingForm">
+                <input type="hidden" id="serviceId" name="service_id" value="">
+                
+                <div class="form-group">
+                    <label>Selected Service:</label>
+                    <div id="selectedService" class="selected-service"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingDate">Select Date:</label>
+                    <input type="date" id="bookingDate" name="booking_date" required>
+                </div>
+<div class="form-group">
+    <label for="bookingTime">Select Time:</label>
+    <select id="bookingTime" name="booking_time" required>
+        <option value="">Choose a time</option>
+        <option value="06:00">6:00 AM</option>
+        <option value="07:00">7:00 AM</option>
+        <option value="08:00">8:00 AM</option>
+        <option value="09:00">9:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="12:00">12:00 PM</option>
+        <option value="13:00">1:00 PM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="16:00">4:00 PM</option>
+        <option value="17:00">5:00 PM</option>
+        <option value="18:00">6:00 PM</option>
+    </select>
+</div>
+
+                <div class="form-group">
+                    <label for="customerName">Customer Name:</label>
+                    <input type="text" id="customerName" name="customer_name" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number:</label>
+                    <input type="tel" id="customerPhone" name="customer_phone" placeholder="Enter your phone number (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type:</label>
+                    <input type="text" id="vehicleType" name="vehicle_type" required placeholder="Enter your car model (e.g., Toyota Camry, Honda Civic, BMW X5)">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Additional Notes (Optional):</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Any special requests or notes..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeBookingModal()">Cancel</button>
+                    <button type="submit" class="btn-book">Book Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+     <script>
+        function openBookingModal(serviceName, price, serviceId) {
+            // Always show the booking modal - let the server handle login validation
+            document.getElementById('bookingModal').style.display = 'block';
+            document.getElementById('selectedService').innerHTML = serviceName + ' - ₱' + price;
+            document.getElementById('serviceId').value = serviceId;
+            
+            // Set minimum date to today
+            var today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').setAttribute('min', today);
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById('bookingModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var closeButton = document.querySelector('.close');
+            if (closeButton) {
+                closeButton.onclick = function() {
+                    closeBookingModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

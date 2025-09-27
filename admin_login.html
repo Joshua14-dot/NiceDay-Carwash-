@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login - Nice Day CarWash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='navagation.css') }}"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}"/>
+</head>
+<body>
+    <div class="main-content">
+        <header>
+            <h2 class="logo">Nice Day CarWash</h2>
+            <nav>
+                <ul class="nav_links">
+                    <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                    <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                </ul>
+            </nav>
+            <a href="{{ url_for('authentication.login_page') }}" class="cta"><button>Client Login</button></a>
+        </header>
+
+        <section class="login-section">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2>Admin Portal</h2>
+                    <p class="login-subtitle">Administrator Access Only</p>
+                    
+                    {% with messages = get_flashed_messages() %}
+                        {% if messages %}
+                            <div class="flash-messages">
+                                {% for message in messages %}
+                                    <div class="alert alert-error">{{ message }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+
+                    <form action="{{ url_for('authentication.login_process') }}" method="POST" class="login-form">
+                        <div class="form-group">
+                            <label for="username">Admin Username</label>
+                            <input type="text" id="username" name="user_inp" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Admin Password</label>
+                            <input type="password" id="password" name="pass_inp" required>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">Admin Sign In</button>
+                    </form>
+                    
+                    <div class="login-footer">
+                        <p>Are you a client? <a href="{{ url_for('authentication.login_page') }}">Client Login</a></p>
+                        <p>Back to <a href="{{ url_for('main_pages.landing_page') }}">Homepage</a></p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <div class="brand-logo">
+                    <div class="brand-text">
+                        <h2>AutoWash</h2>
+                        <p>Nice Day Carwash</p>
+                    </div>
+                </div>
+                <p class="brand-description">Premium car wash services in Iloilo City. Professional, eco-friendly and convenient solutions for your vehicle care needs.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                    <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Lopez Jaena St Jaro</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>09274576796</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <span>nicedaycarwashiloilo@gmail.com</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 AutoWash - Nice Day Carwash. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+</html>

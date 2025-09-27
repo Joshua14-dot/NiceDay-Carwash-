@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Nice Day CarWash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='navagation.css') }}"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}"/>
+</head>
+<body>
+    <div class="main-content">
+        <header>
+            <h2 class="logo">Nice Day CarWash</h2>
+            <nav>
+                <ul class="nav_links">
+                    <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                    <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                </ul>
+            </nav>
+            <a href="{{ url_for('authentication.admin_login') }}" class="cta"><button>Admin</button></a>
+        </header>
+
+        <section class="login-section">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2>Login </h2>
+                    <p class="login-subtitle">Sign in to your Nice Day CarWash client account</p>
+                    
+                    <div id="flash-messages" class="flash-messages" style="display: none;">
+                        <div class="alert alert-error" id="error-message"></div>
+                    </div>
+
+                    <form action="{{ url_for('authentication.login_process') }}" method="POST" class="login-form">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="user_inp" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="pass_inp" required>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">Sign In</button>
+                    </form>
+                    
+                    <div class="login-footer">
+                        <p>Don't have an account? <a href="{{ url_for('authentication.register_page') }}">Register here</a></p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    <div class="brand-logo">
+                        <div class="brand-text">
+                            <h2>AutoWash</h2>
+                            <p>Nice Day Carwash</p>
+                        </div>
+                    </div>
+                    <p class="brand-description">Premium car wash services in Iloilo City. Professional, eco-friendly and convenient solutions for your vehicle care needs.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                        <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                        <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Lopez Jaena St Jaro</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>09274576796</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span>nicedaycarwashiloilo@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AutoWash - Nice Day Carwash. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

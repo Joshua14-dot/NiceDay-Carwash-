@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Nice Day CarWash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='navagation.css') }}"/>
+</head>
+<body>
+    <div class="main-content">
+        <header>
+            <h2 class="logo">Nice Day CarWash</h2>
+            <nav>
+                <ul class="nav_links">
+                    <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                    <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                </ul>
+            </nav>
+            {% if session.get('account_logged_in') %}
+                <div class="user-info">
+                    <div class="dropdown">
+                        <button class="dropdown-btn">Welcome {{ session['account_logged_in']['account_username'] }} ▼</button>
+                        <div class="dropdown-content">
+                            <a href="{{ url_for('client_services.my_bookings_page') }}">View My Bookings</a>
+                            <a href="{{ url_for('main_pages.services_page') }}">Book New Service</a>
+                            <a href="{{ url_for('authentication.logout') }}">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <a href="{{ url_for('authentication.login_page') }}" class="cta"><button>Login</button></a>
+            {% endif %}
+        </header>
+
+        <section class="about-hero">
+            <div class="hero-content">
+                <h1>About Nice Day CarWash</h1>
+                <p>Your trusted partner for premium car care in Iloilo City</p>
+            </div>
+        </section>
+
+        <section class="about-content">
+            <div class="container">
+                <div class="about-section">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>
+                            Founded in Iloilo City, Nice Day CarWash has been serving the community with 
+                            premium car wash services that combine quality, convenience, and environmental 
+                            responsibility. We believe every day should be a nice day, starting with a 
+                            clean, well-maintained vehicle.
+                        </p>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            <span>🚗</span>
+                            <p>Premium Car Care</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-section reverse">
+                    <div class="about-text">
+                        <h2>Our Mission</h2>
+                        <p>
+                            To provide exceptional car wash services that exceed customer expectations 
+                            while maintaining our commitment to environmental sustainability. We strive 
+                            to make every customer's day a little brighter with our professional, 
+                            friendly service and attention to detail.
+                        </p>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            <span>🌟</span>
+                            <p>Excellence in Service</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <div class="about-text">
+                        <h2>Why Choose Us?</h2>
+                        <ul class="features-list">
+                            <li>🌿 Eco-friendly cleaning products</li>
+                            <li>⚡ Quick and efficient service</li>
+                            <li>👨‍🔧 Professional trained staff</li>
+                            <li>💎 Premium quality results</li>
+                            <li>📍 Convenient Iloilo City location</li>
+                            <li>💰 Competitive pricing</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            <span>🏆</span>
+                            <p>Award-Winning Service</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="values-section">
+                    <h2>Our Values</h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <div class="value-icon">🎯</div>
+                            <h3>Quality</h3>
+                            <p>We never compromise on the quality of our service and always strive for perfection.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">🤝</div>
+                            <h3>Trust</h3>
+                            <p>Building lasting relationships with our customers through reliable and honest service.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">🌱</div>
+                            <h3>Sustainability</h3>
+                            <p>Committed to protecting the environment with eco-friendly practices and products.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">⚡</div>
+                            <h3>Efficiency</h3>
+                            <p>Respecting your time with fast, professional service without sacrificing quality.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    <div class="brand-logo">
+                        <div class="brand-text">
+                            <h2>AutoWash</h2>
+                            <p>Nice Day Carwash</p>
+                        </div>
+                    </div>
+                    <p class="brand-description">Premium car wash services in Iloilo City. Professional, eco-friendly and convenient solutions for your vehicle care needs.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                        <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                        <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Lopez Jaena St Jaro</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>09274576796</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span>nicedaycarwashiloilo@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AutoWash - Nice Day Carwash. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

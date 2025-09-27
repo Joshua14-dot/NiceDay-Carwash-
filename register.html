@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Nice Day CarWash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='navagation.css') }}"/>
+</head>
+<body>
+    <div class="main-content">
+        <header>
+            <h2 class="logo">Nice Day CarWash</h2>
+            <nav>
+                <ul class="nav_links">
+                    <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                    <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                </ul>
+            </nav>
+            <a href="{{ url_for('authentication.login_page') }}" class="cta"><button>Login</button></a>
+        </header>
+
+        <section class="login-section">
+            <div class="login-container">
+                <div class="login-card register-card">
+                    <h2>Create Account</h2>
+                    <p class="login-subtitle">Join Nice Day CarWash today</p>
+                    
+                    <div id="flash-messages" class="flash-messages" style="display: none;">
+                        <div class="alert alert-success" id="success-message"></div>
+                    </div>
+
+                    <form action="{{ url_for('authentication.register_process') }}" method="POST" class="login-form">
+                        <div class="form-group">
+                            <label for="full_name">Full Name</label>
+                            <input type="text" id="full_name" name="full_name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required minlength="6">
+                            <small class="password-hint">Minimum 6 characters</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" required>
+                            <small class="password-match" id="password-match"></small>
+                        </div>
+
+                        <button type="submit" class="login-btn" id="submit-btn">Create Account</button>
+                    </form>
+                    
+                    <div class="login-footer">
+                        <p>Already have an account? <a href="{{ url_for('authentication.login_page') }}">Sign in here</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm_password');
+            const passwordMatch = document.getElementById('password-match');
+            const submitBtn = document.getElementById('submit-btn');
+            const form = document.querySelector('.login-form');
+
+            function validatePasswords() {
+                const passwordValue = password.value;
+                const confirmPasswordValue = confirmPassword.value;
+
+                // Reset classes
+                password.classList.remove('error', 'success');
+                confirmPassword.classList.remove('error', 'success');
+                passwordMatch.classList.remove('match', 'no-match');
+
+                if (confirmPasswordValue === '') {
+                    passwordMatch.textContent = '';
+                    submitBtn.disabled = false;
+                    return;
+                }
+
+                if (passwordValue === confirmPasswordValue) {
+                    // Passwords match
+                    password.classList.add('success');
+                    confirmPassword.classList.add('success');
+                    passwordMatch.classList.add('match');
+                    passwordMatch.textContent = '✓ Passwords match';
+                    submitBtn.disabled = false;
+                } else {
+                    // Passwords don't match
+                    password.classList.add('error');
+                    confirmPassword.classList.add('error');
+                    passwordMatch.classList.add('no-match');
+                    passwordMatch.textContent = '✗ Passwords do not match';
+                    submitBtn.disabled = true;
+                }
+            }
+
+            // Add event listeners
+            password.addEventListener('input', validatePasswords);
+            confirmPassword.addEventListener('input', validatePasswords);
+
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                const passwordValue = password.value;
+                const confirmPasswordValue = confirmPassword.value;
+
+                if (passwordValue !== confirmPasswordValue) {
+                    e.preventDefault();
+                    alert('Passwords do not match. Please check and try again.');
+                    return false;
+                }
+
+                if (passwordValue.length < 6) {
+                    e.preventDefault();
+                    alert('Password must be at least 6 characters long.');
+                    return false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

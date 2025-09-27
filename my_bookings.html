@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bookings - Nice Day CarWash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='my_bookings.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='navagation.css') }}"/>
+</head>
+<body>
+    <div class="main-content">
+        <header>
+            <h2 class="logo">Nice Day CarWash</h2>
+            <nav>
+                <ul class="nav_links">
+                    <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                    <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                </ul>
+            </nav>
+            {% if session.get('account_logged_in') %}
+                <div class="user-info">
+                    <div class="dropdown">
+                        <button class="dropdown-btn">Welcome {{ session['account_logged_in']['account_username'] }} ▼</button>
+                        <div class="dropdown-content">
+                            <a href="{{ url_for('client_services.my_bookings_page') }}">View My Bookings</a>
+                            <a href="{{ url_for('main_pages.services_page') }}">Book New Service</a>
+                            <a href="{{ url_for('authentication.logout') }}">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <a href="{{ url_for('authentication.login_page') }}" class="cta"><button>Login</button></a>
+            {% endif %}
+        </header>
+
+        <section class="bookings-hero">
+            <div class="hero-content">
+                <h1>My Bookings</h1>
+                <p>Track and manage all your car wash appointments</p>
+            </div>
+        </section>
+
+        <section class="bookings-content">
+            <div class="container">
+                {% if session.get('account_logged_in') and session['account_logged_in']['account_role'] == 'client' %}
+                    <div class="bookings-header">
+                        <h2>Your Booking History</h2>
+                        <a href="{{ url_for('main_pages.services_page') }}" class="btn-new-booking">Book New Service</a>
+                    </div>
+                    
+                    <div id="bookingsContainer" class="bookings-list">
+                        <div class="loading">
+                            <div class="loading-spinner"></div>
+                            <p>Loading your bookings...</p>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="no-access">
+                        <div class="no-access-icon">🔒</div>
+                        <h2>Access Denied</h2>
+                        <p>Please log in to view your bookings.</p>
+                        <a href="{{ url_for('authentication.login_page') }}" class="btn-login">Login</a>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    <div class="brand-logo">
+                        <div class="brand-text">
+                            <h2>AutoWash</h2>
+                            <p>Nice Day Carwash</p>
+                        </div>
+                    </div>
+                    <p class="brand-description">Premium car wash services in Iloilo City. Professional, eco-friendly and convenient solutions for your vehicle care needs.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('main_pages.landing_page') }}">Home</a></li>
+                        <li><a href="{{ url_for('main_pages.about_page') }}">About</a></li>
+                        <li><a href="{{ url_for('main_pages.services_page') }}">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Lopez Jaena St Jaro</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>09274576796</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span>nicedaycarwashiloilo@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AutoWash - Nice Day Carwash. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load user bookings
+        function loadMyBookings() {
+            const bookingsContainer = document.getElementById('bookingsContainer');
+            if (!bookingsContainer) return;
+
+            fetch('/my_bookings')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displayBookings(data.bookings);
+                    } else {
+                        bookingsContainer.innerHTML = '<div class="error"><p>Error loading bookings: ' + data.message + '</p></div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    bookingsContainer.innerHTML = '<div class="error"><p>Error loading bookings. Please try again.</p></div>';
+                });
+        }
+
+        function displayBookings(bookings) {
+            const container = document.getElementById('bookingsContainer');
+            
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="no-bookings">
+                        <div class="no-bookings-icon">📅</div>
+                        <h3>No bookings yet</h3>
+                        <p>You haven't made any bookings yet. Book your first service now!</p>
+                        <a href="/services" class="btn-book-first">Book Your First Service</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            bookings.forEach(booking => {
+                const statusClass = 'status-' + booking.status.replace(' ', '_');
+                const canCancel = booking.status === 'pending' || booking.status === 'confirmed';
+                
+                html += `
+                    <div class="booking-card">
+                        <div class="booking-header">
+                            <div class="booking-service">${booking.service_name}</div>
+                            <div class="booking-status ${statusClass}">${booking.status}</div>
+                        </div>
+                        <div class="booking-details">
+                            <div class="booking-detail">
+                                <strong>Date & Time</strong>
+                                <span>${booking.booking_date} at ${booking.booking_time}</span>
+                            </div>
+                            <div class="booking-detail">
+                                <strong>Vehicle Type</strong>
+                                <span>${booking.vehicle_type}</span>
+                            </div>
+                            <div class="booking-detail">
+                                <strong>Customer</strong>
+                                <span>${booking.customer_name}</span>
+                            </div>
+                            <div class="booking-detail">
+                                <strong>Price</strong>
+                                <span>₱${booking.price}</span>
+                            </div>
+                        </div>
+                        ${booking.notes ? `<div class="booking-notes"><strong>Notes:</strong> ${booking.notes}</div>` : ''}
+                        ${canCancel ? `
+                            <div class="booking-actions">
+                                <button class="btn-cancel-booking" onclick="cancelBooking(${booking.booking_id})">
+                                    Cancel Booking
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function cancelBooking(bookingId) {
+            if (!confirm('Are you sure you want to cancel this booking?')) {
+                return;
+            }
+
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/booking_process';
+            
+            const actionInput = document.createElement('input');
+            actionInput.type = 'hidden';
+            actionInput.name = 'action';
+            actionInput.value = 'cancel';
+            
+            const bookingIdInput = document.createElement('input');
+            bookingIdInput.type = 'hidden';
+            bookingIdInput.name = 'booking_id';
+            bookingIdInput.value = bookingId;
+            
+            form.appendChild(actionInput);
+            form.appendChild(bookingIdInput);
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // Load bookings when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('bookingsContainer')) {
+                loadMyBookings();
+            }
+        });
+    </script>
+</body>
+</html>
